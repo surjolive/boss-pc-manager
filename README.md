@@ -1,16 +1,35 @@
 <p align="center">
-	<img src="Assets/BOSS%20PC%20Manager.png" width="440" alt="BOSS PC MANAGER logo">
+	<a href="https://github.com/surjolive/boss-pc-manager">
+		<img src="Assets/BOSS%20PC%20Manager.png" width="440" alt="BOSS PC MANAGER logo">
+	</a>
 </p>
 
-<h1 align="center">BOSS PC MANAGER</h1>
+<h1 align="center"><a href="https://github.com/surjolive/boss-pc-manager">BOSS PC MANAGER</a></h1>
 
 <p align="center"><strong>Your PC. Your Power. Your Control.</strong><br>Windows PC monitoring and maintenance tools by SURJO LIVE.</p>
 
 <p align="center">
-	<img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white">
-	<img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white">
-	<img alt="WPF desktop app" src="https://img.shields.io/badge/Desktop-WPF-0B6A9C">
-	<img alt="Architecture" src="https://img.shields.io/badge/Architecture-MVVM-159B85">
+	<a href="https://github.com/surjolive/boss-pc-manager/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/surjolive/boss-pc-manager?style=flat&logo=github"></a>
+	<a href="https://github.com/surjolive/boss-pc-manager/forks"><img alt="GitHub forks" src="https://img.shields.io/github/forks/surjolive/boss-pc-manager?style=flat&logo=github"></a>
+	<a href="https://github.com/surjolive/boss-pc-manager/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/surjolive/boss-pc-manager?style=flat&logo=github"></a>
+	<a href="https://github.com/surjolive/boss-pc-manager/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/surjolive/boss-pc-manager?style=flat&logo=github"></a>
+</p>
+
+<p align="center">
+	<a href="https://www.microsoft.com/windows/windows-11">Windows 10/11</a> |
+	<a href="https://dotnet.microsoft.com/download/dotnet/10.0">.NET 10</a> |
+	<a href="https://learn.microsoft.com/dotnet/desktop/wpf/">WPF</a> |
+	C# / MVVM
+</p>
+
+<p align="center">
+	<a href="#features">Features</a> |
+	<a href="#tray-workflow">Tray workflow</a> |
+	<a href="#download-and-build">Build</a> |
+	<a href="ROADMAP.md">Roadmap</a> |
+	<a href="CONTRIBUTING.md">Contribute</a> |
+	<a href="SUPPORT.md">Support</a> |
+	<a href="https://github.com/surjolive/boss-pc-manager/issues/new/choose">Report an issue</a>
 </p>
 
 BOSS PC MANAGER is a Windows 10/11 x64 PC manager, system monitor, and maintenance utility built with C#, .NET 10, and WPF. It provides live hardware readings, a tray-first workflow, a preview-based PC cleaner, process and startup tools, network diagnostics, and reversible performance controls.
