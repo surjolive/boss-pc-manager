@@ -17,6 +17,14 @@ BOSS PC MANAGER is a Windows 10/11 x64 PC manager, system monitor, and maintenan
 
 **Powered by SURJO LIVE.** Hardware sensor values depend on driver and device support. This utility complements Windows; it does not replace Windows Security or antivirus software.
 
+## What is BPM?
+
+**BPM means BOSS PC MANAGER**: a Windows PC management companion built to make everyday system information and maintenance actions easier to reach. Instead of requiring the full dashboard to stay open, BPM lives in the system tray and offers a compact view of live CPU, memory, graphics, and drive readings, with quick access to cleaning, process inspection, and a reversible performance profile.
+
+BPM brings common Windows PC manager tools together in one native C# and WPF application. It reads system data from Windows and supported hardware sensors, and routes repairs and uninstall tasks through Windows' own utilities. The goal is practical control: show what an operation will affect, ask before making changes, and keep a way back where the operation supports restoration.
+
+The cleaner previews eligible temporary and cache files before removal. Performance controls save the active Windows power plan before switching. Security status is informational; Windows Defender, Windows Firewall, and Windows Security remain in charge. BPM does not invent sensor readings, silently remove files, disable security services, or claim to replace Windows protection.
+
 ## Features
 
 - **System monitor:** CPU load, RAM, system-drive use, uptime, Windows version, network throughput, and supported CPU/GPU/motherboard/storage sensors.
