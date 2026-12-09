@@ -18,4 +18,18 @@ public sealed class WpfUserInteraction : IUserInteraction
         var dialog = new OpenFolderDialog { Title = title, Multiselect = false };
         return dialog.ShowDialog() == true ? dialog.FolderName : null;
     }
+
+    public string? PickSaveFile(string title, string suggestedFileName)
+    {
+        var dialog = new SaveFileDialog
+        {
+            Title = title,
+            FileName = suggestedFileName,
+            DefaultExt = ".json",
+            AddExtension = true,
+            Filter = "JSON system report (*.json)|*.json",
+            OverwritePrompt = true
+        };
+        return dialog.ShowDialog() == true ? dialog.FileName : null;
+    }
 }

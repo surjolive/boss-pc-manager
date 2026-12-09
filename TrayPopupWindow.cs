@@ -153,8 +153,11 @@ public sealed class TrayPopupWindow : Window
         AddAction(actions, "Scan junk", _scanCleaner, accent: true);
         AddSectionAction(actions, "Processes", "Processes");
         AddSectionAction(actions, "Performance profile", "Boost");
+        AddAction(actions, "Export system report", () => _viewModel.ExportSystemReportCommand.Execute(null));
         AddAction(actions, "Exit app", _exitApp);
         stack.Children.Add(actions);
+        stack.Children.Add(ActivityProgress(nameof(MainViewModel.IsExportingReport)));
+        stack.Children.Add(BoundText(nameof(MainViewModel.StatusMessage), muted: true));
         return stack;
     }
 

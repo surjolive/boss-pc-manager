@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
+using System.Text.Json;
 using System.Windows.Data;
 using System.Windows.Threading;
 using BossPcManager.Models;
@@ -37,6 +38,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     private bool _isScanningCleaner;
     private bool _isRefreshingProcesses;
     private bool _isApplyingPowerPlan;
+    private bool _isExportingReport;
     private SystemSnapshot? _snapshot;
 
     public MainViewModel(IUserInteraction interaction)
@@ -71,6 +73,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         FindDuplicatesCommand = new AsyncRelayCommand(() => ScanStorageAsync("duplicates"));
         FindEmptyFoldersCommand = new AsyncRelayCommand(() => ScanStorageAsync("empty"));
         CheckSecurityCommand = new AsyncRelayCommand(() => RunSafelyAsync("Security status", CheckSecurityAsync));
+        ExportSystemReportCommand = new AsyncRelayCommand(() => RunSafelyAsync("System report export", ExportSystemReportAsync));
         GamingModeCommand = new AsyncRelayCommand(() => RunSafelyAsync("Gaming profile", SetGamingModeAsync));
         RestorePowerPlanCommand = new AsyncRelayCommand(() => RunSafelyAsync("Power plan restore", RestorePowerPlanAsync));
         RestoreDefaultsCommand = new RelayCommand(RestoreDefaults);
@@ -105,6 +108,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public AsyncRelayCommand FindDuplicatesCommand { get; }
     public AsyncRelayCommand FindEmptyFoldersCommand { get; }
     public AsyncRelayCommand CheckSecurityCommand { get; }
+    public AsyncRelayCommand ExportSystemReportCommand { get; }
     public AsyncRelayCommand GamingModeCommand { get; }
     public AsyncRelayCommand RestorePowerPlanCommand { get; }
     public RelayCommand RestoreDefaultsCommand { get; }
@@ -141,6 +145,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     public bool IsScanningCleaner { get => _isScanningCleaner; private set => SetProperty(ref _isScanningCleaner, value); }
     public bool IsRefreshingProcesses { get => _isRefreshingProcesses; private set => SetProperty(ref _isRefreshingProcesses, value); }
     public bool IsApplyingPowerPlan { get => _isApplyingPowerPlan; private set => SetProperty(ref _isApplyingPowerPlan, value); }
+    public bool IsExportingReport { get => _isExportingReport; private set => SetProperty(ref _isExportingReport, value); }
     public string StorageFolder { get => _storageFolder; private set => SetProperty(ref _storageFolder, value); }
     public string PowerPlanStatus { get => _powerPlanStatus; private set => SetProperty(ref _powerPlanStatus, value); }
     public string CpuTemperature { get => _cpuTemperature; private set => SetProperty(ref _cpuTemperature, value); }
@@ -435,6 +440,35 @@ public sealed class MainViewModel : ObservableObject, IDisposable
         StatusMessage = "Windows Defender and Firewall status read from Windows";
     }
 
+    private async Task ExportSystemReportAsync()
+    {
+        if (!_interaction.Confirm(
+                "Export system report",
+                "The JSON report includes your computer name, Windows version, hardware names, and network adapter names/IP addresses. It is saved only to the location you choose and is not uploaded. Continue?"))
+            return;
+
+        var suggestedName = $"BOSS-PC-MANAGER-report-{DateTime.Now:yyyyMMdd-HHmmss}.json";
+        var path = _interaction.PickSaveFile("Save BOSS PC MANAGER system report", suggestedName);
+        if (path is null)
+            return;
+
+        IsExportingReport = true;
+        StatusMessage = "Collecting report data...";
+        try
+        {
+            var snapshot = Snapshot ?? await Task.Run(_monitor.ReadSnapshot);
+            var adapters = await Task.Run(_networkService.GetAdapters);
+            var report = new SystemReport(DateTimeOffset.UtcNow, "BOSS PC MANAGER", snapshot, adapters);
+            var json = JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true });
+            await File.WriteAllTextAsync(path, json);
+            StatusMessage = $"System report saved: {path}";
+        }
+        finally
+        {
+            IsExportingReport = false;
+        }
+    }
+
     private async Task SetGamingModeAsync()
     {
         if (!_interaction.Confirm("Gaming performance profile", "Save your current Windows power plan and switch to High performance? No security services or processes will be changed."))
@@ -485,6 +519,12 @@ public sealed class MainViewModel : ObservableObject, IDisposable
             _interaction.Notify(operation, exception.Message);
         }
     }
+
+    private sealed record SystemReport(
+        DateTimeOffset GeneratedAtUtc,
+        string Product,
+        SystemSnapshot System,
+        IReadOnlyList<NetworkAdapterInfo> NetworkAdapters);
 
     public void Dispose()
     {

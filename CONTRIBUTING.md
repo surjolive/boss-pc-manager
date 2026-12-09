@@ -2,6 +2,18 @@
 
 Thanks for helping improve BOSS PC MANAGER. Contributions should keep the app safe, measurable, and transparent about unsupported hardware.
 
+## Good first contributions
+
+Pick a small improvement that helps real Windows users:
+
+- Add tests for cleaner path containment, reparse-point skipping, or scan limits using temporary test folders.
+- Try hardware monitoring on another CPU/GPU/storage setup and report which sensors are available, without sharing identifying data.
+- Improve keyboard navigation, screen-reader labels, or tray-panel layout at high display scaling.
+- Add cancellation and measurable progress to long storage scans.
+- Improve troubleshooting or translation for a Windows tool that is difficult to discover.
+
+These are open ideas, not promised release dates. Comment on an issue before starting a large change so work can be coordinated.
+
 ## Before opening a pull request
 
 1. Open an issue for larger changes so scope and behavior can be discussed first.

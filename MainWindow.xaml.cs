@@ -81,6 +81,7 @@ public partial class MainWindow : Window
         menu.Items.Add("Scan junk (preview)", null, (_, _) => Dispatcher.BeginInvoke(ScanCleanerInTray));
         menu.Items.Add("Performance profile", null, (_, _) => Dispatcher.BeginInvoke(ApplyBoostInTray));
         menu.Items.Add("Show processes", null, (_, _) => Dispatcher.BeginInvoke(ShowProcessesInTray));
+        menu.Items.Add("Export system report", null, (_, _) => Dispatcher.BeginInvoke(ExportReportInTray));
         menu.Items.Add("Open full PC Manager", null, (_, _) => Dispatcher.BeginInvoke(OpenManager));
         menu.Items.Add("Exit", null, (_, _) => Dispatcher.BeginInvoke(RequestExit));
         _notifyIcon.ContextMenuStrip = menu;
@@ -139,6 +140,13 @@ public partial class MainWindow : Window
         ShowTrayPopup();
         _trayPopup?.ShowSection("Processes");
         _viewModel.RefreshProcessesCommand.Execute(null);
+    }
+
+    private void ExportReportInTray()
+    {
+        ShowTrayPopup();
+        _trayPopup?.ShowSection("Overview");
+        _viewModel.ExportSystemReportCommand.Execute(null);
     }
 
     private void OpenManager()
@@ -301,6 +309,7 @@ public partial class MainWindow : Window
         var actions = new StackPanel { Orientation = Orientation.Horizontal };
         actions.Children.Add(CommandButton("Open PC Cleaner", nameof(MainViewModel.NavigateCommand), "PC Cleaner", accent: true));
         actions.Children.Add(CommandButton("Performance profile", nameof(MainViewModel.GamingModeCommand)));
+        actions.Children.Add(CommandButton("Export system report", nameof(MainViewModel.ExportSystemReportCommand)));
         actions.Children.Add(CommandButton("Check Windows security", nameof(MainViewModel.CheckSecurityCommand)));
         root.Children.Add(actions);
         return root;

@@ -35,6 +35,7 @@ The cleaner previews eligible temporary and cache files before removal. Performa
 - **Performance profile:** Saves and restores the current Windows power plan. It does not stop security services or background processes.
 - **Storage tools:** Read-only large-file, duplicate-file, and empty-folder scans in a selected folder.
 - **Network tools:** Ping, adapter/IP information, a user-started Cloudflare speed test, and a confirmed DNS-cache flush.
+- **System report:** Exports measured system and adapter details to a JSON file chosen by the user, after warning that computer, hardware, and local IP information may be included. Reports are not uploaded.
 - **Windows and security tools:** Windows shortcuts, confirmed SFC/DISM launchers, and Defender/Firewall status read from Windows.
 - **Desktop preferences:** Dark/light themes, local settings, and diagnostic logging.
 
@@ -77,6 +78,7 @@ See [Assets/README.md](Assets/README.md) for the supplied logo, compact mark, an
 
 ## Contributing and support
 
+- Looking for a useful first task? See the [roadmap](ROADMAP.md) and starter ideas in [CONTRIBUTING.md](CONTRIBUTING.md).
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 - Use [SUPPORT.md](SUPPORT.md) for troubleshooting and issue reports.
 - Report security concerns privately as described in [SECURITY.md](SECURITY.md).
