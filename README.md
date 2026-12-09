@@ -9,6 +9,7 @@
 <p align="center"><strong>Your PC. Your Power. Your Control.</strong><br>Windows PC monitoring and maintenance tools by SURJO LIVE.</p>
 
 <p align="center">
+	<a href="https://github.com/surjolive/boss-pc-manager/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/surjolive/boss-pc-manager?display_name=tag&logo=github"></a>
 	<a href="https://github.com/surjolive/boss-pc-manager/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/surjolive/boss-pc-manager?style=flat&logo=github"></a>
 	<a href="https://github.com/surjolive/boss-pc-manager/forks"><img alt="GitHub forks" src="https://img.shields.io/github/forks/surjolive/boss-pc-manager?style=flat&logo=github"></a>
 	<a href="https://github.com/surjolive/boss-pc-manager/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/surjolive/boss-pc-manager?style=flat&logo=github"></a>
@@ -63,6 +64,22 @@ The cleaner previews eligible temporary and cache files before removal. Performa
 The app starts in the notification area with a compact panel, not the full dashboard. The panel has **Overview**, **Cleaner**, **Processes**, and **Boost** sections. Right-click the tray icon for **Scan junk (preview)**, **Performance profile**, **Show processes**, **Open full PC Manager**, or **Exit**. Closing or minimizing the full manager returns it to the tray.
 
 Cleaner scans show activity and a file-by-file preview. Checked files are marked for removal; deletion is confirmation-gated. Scanning alone never deletes files.
+
+## Screenshots
+
+![BOSS PC MANAGER dashboard on Windows](Screenshots/pc-manager-dashboard.png)
+
+The app normally starts in the tray. To open the full manager directly for a demo or screenshot, launch `BossPcManager.exe --show-manager`.
+
+## Releases and platform support
+
+| Platform | Release package | Status |
+| --- | --- | --- |
+| Windows 10/11 x64 | [Download the standalone installer](https://github.com/surjolive/boss-pc-manager/releases/latest/download/BossPcManager-Setup-1.0.0-win-x64.exe) | Supported |
+| Linux x64 | None | Not supported: the app uses WPF and Windows APIs |
+| macOS | None | Not supported: the app uses WPF and Windows APIs |
+
+See [all releases](https://github.com/surjolive/boss-pc-manager/releases). Linux and macOS packages require a cross-platform UI and platform-specific services; this project does not publish pretend or untested builds for those systems.
 
 ## Download and build
 

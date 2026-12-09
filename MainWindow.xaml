@@ -29,14 +29,14 @@
         <RowDefinition Height="*" />
         <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
-      <DockPanel Margin="0,0,0,24">
-        <TextBlock x:Name="PageTitle" Text="{Binding CurrentPage}" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" />
-        <TextBlock x:Name="ClockText" DockPanel.Dock="Right" Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
+      <DockPanel Margin="0,0,0,24" LastChildFill="False">
+        <TextBlock x:Name="PageTitle" Text="{Binding CurrentPage}" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0" />
+        <TextBlock x:Name="ClockText" DockPanel.Dock="Right" Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" Margin="12,0,0,0" />
       </DockPanel>
       <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
         <ContentControl x:Name="PageContent" />
       </ScrollViewer>
-      <DockPanel Grid.Row="2" Margin="0,14,0,0">
+      <DockPanel Grid.Row="2" Margin="0,14,0,0" LastChildFill="False">
         <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource TextMuted}" FontSize="11" />
         <TextBlock Text="BOSS PC MANAGER  /  SURJO LIVE" DockPanel.Dock="Right" Foreground="{DynamicResource TextMuted}" FontSize="10" />
       </DockPanel>

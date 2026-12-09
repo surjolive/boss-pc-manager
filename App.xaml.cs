@@ -18,6 +18,15 @@ public partial class App : System.Windows.Application
 			BossPcManager.Services.AppLogger.Write("Application startup: creating main window");
 			var window = new MainWindow();
 			MainWindow = window;
+			if (e.Args.Any(argument => string.Equals(argument, "--show-manager", StringComparison.OrdinalIgnoreCase)))
+			{
+				window.ShowInTaskbar = true;
+				window.Show();
+				window.Activate();
+				BossPcManager.Services.AppLogger.Write("Application started with the full manager window");
+				return;
+			}
+
 			window.ShowInTaskbar = false;
 			Dispatcher.BeginInvoke(
 				System.Windows.Threading.DispatcherPriority.ApplicationIdle,

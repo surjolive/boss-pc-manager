@@ -143,7 +143,10 @@ public sealed class SystemMonitorService : IDisposable
         return sensors.FirstOrDefault()?.Value;
     }
 
-    private static string FormatTemperature(float? value) => value is null ? "Unavailable" : $"{value.Value:0} °C";
+    private static string FormatTemperature(float? value) =>
+        value is null || !float.IsFinite(value.Value) || value.Value <= 0 || value.Value > 150
+            ? "Unavailable"
+            : $"{value.Value:0} °C";
 
     private string ReadCpuUsage()
     {
