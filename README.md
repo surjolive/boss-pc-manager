@@ -1,0 +1,78 @@
+<p align="center">
+	<img src="Assets/BOSS%20PC%20Manager.png" width="440" alt="BOSS PC MANAGER logo">
+</p>
+
+<h1 align="center">BOSS PC MANAGER</h1>
+
+<p align="center"><strong>Your PC. Your Power. Your Control.</strong><br>Windows PC monitoring and maintenance tools by SURJO LIVE.</p>
+
+<p align="center">
+	<img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white">
+	<img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white">
+	<img alt="WPF desktop app" src="https://img.shields.io/badge/Desktop-WPF-0B6A9C">
+	<img alt="Architecture" src="https://img.shields.io/badge/Architecture-MVVM-159B85">
+</p>
+
+BOSS PC MANAGER is a Windows 10/11 x64 PC manager, system monitor, and maintenance utility built with C#, .NET 10, and WPF. It provides live hardware readings, a tray-first workflow, a preview-based PC cleaner, process and startup tools, network diagnostics, and reversible performance controls.
+
+**Powered by SURJO LIVE.** Hardware sensor values depend on driver and device support. This utility complements Windows; it does not replace Windows Security or antivirus software.
+
+## Features
+
+- **System monitor:** CPU load, RAM, system-drive use, uptime, Windows version, network throughput, and supported CPU/GPU/motherboard/storage sensors.
+- **System tray:** Starts with a compact live panel. Scan junk, inspect processes, and apply a performance profile without opening the full manager.
+- **PC cleaner:** Scans allowlisted temporary, thumbnail, crash-dump, and browser-cache paths. Review the complete file list, select entries, then confirm removal.
+- **Process manager:** Shows sampled CPU and working-set memory, supports filtering, and requests confirmation before stopping eligible current-session processes.
+- **Startup manager:** Lists current-user Run entries, confirms changes, and keeps a restore backup.
+- **Performance profile:** Saves and restores the current Windows power plan. It does not stop security services or background processes.
+- **Storage tools:** Read-only large-file, duplicate-file, and empty-folder scans in a selected folder.
+- **Network tools:** Ping, adapter/IP information, a user-started Cloudflare speed test, and a confirmed DNS-cache flush.
+- **Windows and security tools:** Windows shortcuts, confirmed SFC/DISM launchers, and Defender/Firewall status read from Windows.
+- **Desktop preferences:** Dark/light themes, local settings, and diagnostic logging.
+
+## Tray workflow
+
+The app starts in the notification area with a compact panel, not the full dashboard. The panel has **Overview**, **Cleaner**, **Processes**, and **Boost** sections. Right-click the tray icon for **Scan junk (preview)**, **Performance profile**, **Show processes**, **Open full PC Manager**, or **Exit**. Closing or minimizing the full manager returns it to the tray.
+
+Cleaner scans show activity and a file-by-file preview. Checked files are marked for removal; deletion is confirmation-gated. Scanning alone never deletes files.
+
+## Download and build
+
+Requirements: Windows, the .NET 10 SDK, and Inno Setup 6.
+
+Build the self-contained Windows x64 installer from PowerShell:
+
+```powershell
+./build-installer.ps1
+```
+
+The script publishes the app to `publish/win-x64` and creates `artifacts/BossPcManager-Setup-1.0.0-win-x64.exe`. The per-user installer includes Start Menu and optional desktop shortcuts plus an uninstaller. A .NET Desktop Runtime is not required on the target PC.
+
+For a compile-only check:
+
+```powershell
+dotnet build .\BossPcManager.csproj
+```
+
+## Safety and limitations
+
+- The application runs as the signed-in user and does not request administrator rights at startup. SFC/DISM launch separately after confirmation and Windows UAC approval.
+- Cleaner deletion is restricted to scanned allowlisted paths. Storage analysis is read-only. Registry edits are limited to confirmed current-user startup actions with backup/restore.
+- Unsupported hardware sensors report unavailable instead of simulated values.
+- Windows Update cleanup, Recycle Bin emptying, automatic app startup configuration, notifications, automatic update checks, storage-category analysis, and pausing background apps are not implemented. The gaming profile changes only the Windows power plan.
+- There is no composite health score because the app has no reliable, consistent Windows health metric to base one on.
+- No automated test suite is included yet. The release script validates publishing and installer compilation; manual tray and Windows integration checks are also needed.
+
+## Brand assets
+
+See [Assets/README.md](Assets/README.md) for the supplied logo, compact mark, and Windows icon roles.
+
+## Contributing and support
+
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+- Use [SUPPORT.md](SUPPORT.md) for troubleshooting and issue reports.
+- Report security concerns privately as described in [SECURITY.md](SECURITY.md).
+
+## Hardware monitoring dependency
+
+LibreHardwareMonitorLib provides supported hardware sensor readings. See the [upstream project and license](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor).

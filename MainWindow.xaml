@@ -1,0 +1,45 @@
+<Window x:Class="BossPcManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BOSS PC MANAGER" Height="780" Width="1240" MinHeight="660" MinWidth="980"
+        Background="{DynamicResource Canvas}" WindowStartupLocation="CenterScreen">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="250" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <Border Grid.Column="0" Background="{DynamicResource Surface}" BorderBrush="#252B37" BorderThickness="0,0,1,0">
+      <DockPanel Margin="20">
+        <StackPanel DockPanel.Dock="Top" Margin="0,8,0,30">
+          <TextBlock Text="BOSS" FontSize="25" FontWeight="Bold" />
+          <TextBlock Text="PC MANAGER  /  SURJO LIVE" FontSize="10" Foreground="{DynamicResource TextMuted}" Margin="1,3,0,0" />
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,18,0,0">
+          <TextBlock Text="YOUR PC. YOUR POWER. YOUR CONTROL." FontSize="9" Foreground="{DynamicResource TextMuted}" TextWrapping="Wrap" />
+          <TextBlock Text="Windows 10 / 11" FontSize="10" Foreground="{DynamicResource TextMuted}" Margin="0,7,0,0" />
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel x:Name="Navigation" />
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+    <Grid Grid.Column="1" Margin="30,22,30,18">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <DockPanel Margin="0,0,0,24">
+        <TextBlock x:Name="PageTitle" Text="{Binding CurrentPage}" FontSize="24" FontWeight="SemiBold" VerticalAlignment="Center" />
+        <TextBlock x:Name="ClockText" DockPanel.Dock="Right" Foreground="{DynamicResource TextMuted}" VerticalAlignment="Center" />
+      </DockPanel>
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+        <ContentControl x:Name="PageContent" />
+      </ScrollViewer>
+      <DockPanel Grid.Row="2" Margin="0,14,0,0">
+        <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource TextMuted}" FontSize="11" />
+        <TextBlock Text="BOSS PC MANAGER  /  SURJO LIVE" DockPanel.Dock="Right" Foreground="{DynamicResource TextMuted}" FontSize="10" />
+      </DockPanel>
+    </Grid>
+  </Grid>
+</Window>
